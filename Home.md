@@ -7,8 +7,13 @@ logsniffer is a open source web tool for viewing, monitoring and analysing log d
 To understand how logsniffer works you should have a quick look on the key concepts and how these stick together.
 
 # What is a log entry?
-A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffers parses the raw log message and structurizes it for further processing into the following information parts:
-* Optional _timestamp_
+A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffers parses the raw log message and structures it for further processing into the following information parts:
+* A map of _fields_: The fields (in Java a Map) arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported: BYTE(byte.class), BOOLEAN(boolean.class), STRING(String.class), DATE(
+			Date.class), SEVERITY(SeverityLevel.class), INTEGER(int.class), LONG(
+			long.class), FLOAT(float.class), DOUBLE(double.class), FIELDS_MAP(
+			FieldsMap.class), OBJECT(null).
+** 
+Optional _timestamp_
 * Optional _severity_
 * A set of arbitrary fields
 * The _raw_ message
