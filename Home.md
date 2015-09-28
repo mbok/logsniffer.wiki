@@ -8,16 +8,12 @@ To understand how logsniffer works you should have a quick look on the key conce
 
 # What is a log entry?
 A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffers parses the raw log message and structures it for further processing into the following information parts:
-* A map of _fields_: The fields (in Java a Map) arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported: BYTE(byte.class), BOOLEAN(boolean.class), STRING(String.class), DATE(
-			Date.class), SEVERITY(SeverityLevel.class), INTEGER(int.class), LONG(
-			long.class), FLOAT(float.class), DOUBLE(double.class), FIELDS_MAP(
-			FieldsMap.class), OBJECT(null).
-** 
-Optional _timestamp_
-* Optional _severity_
-* A set of arbitrary fields
-* The _raw_ message
 * The start and the end offset of the message in the raw log medium to allow navigation
+* A map of _fields_: The fields (in Java a Map) arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported to guarantee correct deserialization: Byte, Boolean, String, Date, SeverityLevel, Integer, Long, Float, Double, List of values, Map of values or a complex object.
+* In the _fields_ map the below values are preserved:
+** Optional __timestamp_ value of type Date to represent the timestamp of the log message
+** Optional __severity_ value of type SeverityLevel to represent the level of the log message
+** The __raw_ value which contains the whole original message in string format 
 
 ## Log source
 A log source transfers log data from it's physical medium like files, database etc. into a structured representation.
