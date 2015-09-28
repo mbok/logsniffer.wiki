@@ -22,3 +22,6 @@ A log source is defined and configured flexibly on logsniffer's web interface. T
 * The physical representation of the log e.g. file, database etc. and how this can be accessed.
 * A reader configuration for parsing the raw log data into the described log entries format.
 * Several filters to be able to post-process the parsed fields. Example: Type conversion from string to date format for fields with date information.
+
+## What is a sniffer?
+A sniffer is a configuration entity in logsniffer used for monitoring logs. It's defined and configured flexibly by the user on logsniffer's web interface. 
