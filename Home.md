@@ -15,9 +15,10 @@ A log entry represents in logsniffer a single logged message in the continuous l
   * Optional `_severity` value of type SeverityLevel to represent the level of the log message
   * The `_raw` value which contains the whole original message in string format 
 
-## Log source
-A log source transfers log data from it's physical medium like files, database etc. into a structured representation.
+## What is a log source?
+A log source accesses the log data from it's physical medium like files, database etc. and transfers it to log entries, which will be displayed in the viewer, monitored and analysed.
 
-A log source is a persisted configuration entity which defines
-* The physical representation of the log e.g. file, database etc. and how this can be accessed
-* A reader configuration for parsing raw log data
+A log source is defined and configured flexibly on logsniffer's web interface. The configuration addresses typically the below aspects:
+* The physical representation of the log e.g. file, database etc. and how this can be accessed.
+* A reader configuration for parsing the raw log data into the described log entries format.
+* Several filters to be able to post-process the parsed fields. Example: Type conversion from string to date format for fields with date information.
