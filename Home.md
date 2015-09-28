@@ -25,6 +25,8 @@ A log source is defined and configured flexibly on logsniffer's web interface. T
 
 ## What is a sniffer?
 A sniffer is a configuration entity in logsniffer used for monitoring logs. It's defined and configured flexibly by the user on logsniffer's web interface. 
+A sniffer is either active or passive. Once activated the sniffer is scheduled in the defined interval and scans logs for entries of the specific interest. Example: Scan for entries with erroneous severity. 
+Detected events are stored in internal Elasticsearch index for further retrieval and published optionally to configured publishers like e-mail, http targets etc.
 
 ## What is an event?
 
