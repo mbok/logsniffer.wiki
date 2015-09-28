@@ -25,3 +25,7 @@ A log source is defined and configured flexibly on logsniffer's web interface. T
 
 ## What is a sniffer?
 A sniffer is a configuration entity in logsniffer used for monitoring logs. It's defined and configured flexibly by the user on logsniffer's web interface. 
+
+## What is an event?
+
+## What is a publisher?
