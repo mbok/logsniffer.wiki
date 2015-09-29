@@ -36,4 +36,4 @@ An event stays for one or multiple log entries recognised and recorded by a snif
 * `fields':  A map of fields with values extracted or calculated from the matching entries. Example: A grep scanner stores the matching groups in fields.
 
 ## What is a publisher?
-A publisher is configured in context of a sniffer to push the recognized events to the specific channel.
+A publisher is configured in context of a sniffer to push the recognized events to the specific channel like mail, http etc. Publishing of events happens additionally to the use case of storing events in the Elasticsearch index.
