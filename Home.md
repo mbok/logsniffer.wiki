@@ -24,12 +24,16 @@ A log source is defined and configured flexibly on logsniffer's web interface. T
 * Several filters to be able to post-process the parsed fields. Example: Type conversion from string to date format for fields with date information.
 
 ## What is a sniffer?
-A sniffer is a configuration entity in logsniffer used for monitoring logs. It's defined and configured flexibly by the user on logsniffer's web interface.
+A sniffer is a configuration entity in logsniffer used for monitoring of logs. It's defined and configured flexibly by the user on logsniffer's web interface.
 
-A sniffer is either active or passive. Once activated the sniffer is scheduled in the defined interval and scans logs for entries of the specific interest. Example: Scan for entries with erroneous severity. 
+A sniffer is either active or passive. Once activated the sniffer is scheduled continuously with the the defined interval and scans logs for entries of the specific interest. Example: Scan for entries with erroneous severity. 
 
 Detected events are stored in the own Elasticsearch index for further retrieval and published optionally to configured publishers like e-mail, http targets etc.
 
 ## What is an event?
+An event stays for one or multiple log entries recognised and recorded by a sniffer. It represents usually an occurrence of specified interest on the underlying system. An event is composed of following attributes:
+* `entries`: List of log entries representing the event
+* `fields':  A map of fields with values extracted or calculated from the matching entries. Example: A grep scanner stores the matching groups in fields.
 
 ## What is a publisher?
+A publisher is configured in context of a sniffer to push the recognized events to the specific channel.
