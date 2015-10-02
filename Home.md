@@ -1,7 +1,7 @@
 ![](https://raw.githubusercontent.com/logsniffer/logsniffer/master/logo-109x150.png)
 
 # Introduction
-logsniffer is a open source web tool for viewing, monitoring and analysing log data. Inspired by shell tools like `less`, `tail` and `grep` we built logsniffer with the vision to make logs accessible in a same way from a smart web interface.
+logsniffer is a open source web tool for viewing, monitoring and analyzing log data. Inspired by shell tools like `less`, `tail` and `grep` we built logsniffer with the vision to make logs accessible in a same way from a smart web interface.
 
 # Key concepts
 To understand how logsniffer works you should have a quick look on the key concepts and how these stick together.
