@@ -7,13 +7,13 @@ logsniffer is a open source web tool for viewing, monitoring and analyzing log d
 To understand how logsniffer works you should have a quick look on the key concepts and how these stick together.
 
 # What is a log entry?
-A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffers parses the raw log message and structures it for further processing into the following information parts:
-* The start and the end offset of the message in the raw log medium to allow navigation
-* A map of `fields`: The fields (in Java a Map) arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported to guarantee correct deserialization: Byte, Boolean, String, Date, SeverityLevel, Integer, Long, Float, Double, List of values, Map of values or a complex object.
-* In the `fields` map the below values are preserved:
-  * Optional `_timestamp` value of type Date to represent the timestamp of the log message
-  * Optional `_severity` value of type SeverityLevel to represent the level of the log message
-  * The `_raw` value which contains the whole original message in string format 
+A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffer parses the raw log message and structures it for further processing into fields. In fact a log entry is a map of fields (in Java a Map). These arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported to guarantee correct deserialization: Byte, Boolean, String, Date, SeverityLevel, Integer, Long, Float, Double, List of values, Map of values or a complex object. 
+
+The following internal fields are preserved by default:
+* The `_startOffset` and the `_endOffset` of the message in the raw log medium to allow navigation
+* Optional `_timestamp` value of type Date to represent the timestamp of the log message
+* Optional `_severity` value of type SeverityLevel to represent the level of the log message
+* The `_raw` value which contains the whole original message in string format 
 
 ## What is a log source?
 A log source accesses the log data from it's physical medium like files, database etc. and transfers it to log entries, which will be displayed in the viewer, monitored and analysed.
