@@ -37,7 +37,7 @@ Beside custom fields depending on the scanner configuration the following event 
 * `_entries`: A list of log entries representing the event
 * `_id`: Id of the event identifying the event in the Elasticsearch index
 * `_published`: Timestamp value when this event was encountered and published
-* `_occurrence`: Timestamp of the first log entry (`_entries[0]._timestamp`)
+* `_occurrence`: Timestamp of the first log entry (`_entries[0]._timestamp`) if present. Otherwise the `_occurrence` value will be assigned with the same timestamp as the `_published` field.
 * `_snifferId`: Id of the sniffer
 * `_logSourceId`: Id of the log source
 * `_logPath`: Log path in the source
