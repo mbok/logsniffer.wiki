@@ -9,11 +9,11 @@ To understand how logsniffer works you should have a quick look on the key conce
 # What is a log entry?
 A log entry represents in logsniffer a single logged message in the continuous log stream. logsniffer parses the raw log message and structures it for further processing into fields. In fact a log entry is a map of fields (in Java a Map). These arise from the original message in dependency of the log source / reader configuration. A field is identified by a string key and a value of arbitrary type. Due to the fields are serialized for further processing to JSON the following (Java) types are supported to guarantee correct deserialization: Byte, Boolean, String, Date, SeverityLevel, Integer, Long, Float, Double, List of values, Map of values or a complex object. 
 
-The following fields are preserved by default:
-* The `_startOffset` and the `_endOffset` of the message in the raw log medium to allow navigation
-* Optional `_timestamp` value of type Date to represent the timestamp of the log message
-* Optional `_severity` value of type SeverityLevel to represent the level of the log message
-* The `_raw` value which contains the whole original message in string format 
+The following internal fields are preserved by default:
+* The `lf_startOffset` and the `lf_endOffset` of the message in the raw log medium to allow navigation
+* Optional `lf_timestamp` value of type Date to represent the timestamp of the log message
+* Optional `lf_severity` value of type SeverityLevel to represent the level of the log message
+* The `lf_raw` value which contains the whole original message in string format 
 
 ## What is a log source?
 A log source accesses the log data from it's physical medium like files, database etc. and transfers it to log entries, which will be displayed in the viewer, monitored and analysed.
@@ -34,13 +34,13 @@ Detected events are stored in the own Elasticsearch index for further retrieval 
 An event stays for one or multiple log entries recognized and recorded by a sniffer. It represents usually an occurrence of specified interest on the underlying system. An event contains also fields with values extracted or calculated from the matching entries. Example: A grep scanner stores the matching groups in fields. Event data is organized in analogy to log entries in a map data structure with the JSON serialization and deserialization to/from JSON in mind.
 
 Beside custom fields depending on the scanner configuration the following event fields are preserved by default:
-* `_entries`: A list of log entries representing the event
 * `_id`: Id of the event identifying the event in the Elasticsearch index
-* `_published`: Timestamp value when this event was encountered and published
-* `_occurrence`: Timestamp of the first log entry (`_entries[0]._timestamp`) if present. Otherwise the `_occurrence` value will be assigned with the same timestamp as the `_published` field.
-* `_snifferId`: Id of the sniffer
-* `_logSourceId`: Id of the log source
-* `_logPath`: Log path in the source
+* `lf_entries`: A list of log entries representing the event
+* `lf_published`: Timestamp value when this event was encountered and published
+* `lf_occurrence`: Timestamp of the first log entry (`lf_entries[0].lf_timestamp`) if present. Otherwise the `lf_occurrence` value will be assigned with the same timestamp as the `lf_published` field.
+* `lf_snifferId`: Id of the sniffer
+* `lf_logSourceId`: Id of the log source
+* `lf_logPath`: Log path in the source
 
 
 ## What is a publisher?
